@@ -1,0 +1,34 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Local Python environments
+.venv/
+venv/
+env/
+Lib/
+Scripts/
+Include/
+pyvenv.cfg
+Activate.ps1
+activate
+activate.bat
+activate.fish
+deactivate.bat
+pip*.exe
+python.exe
+pythonw.exe
+
+# Local database and model files
+*.db
+*.sqlite
+*.sqlite3
+*.pt
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Editor settings
+.vscode/

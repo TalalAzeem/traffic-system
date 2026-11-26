@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Traffic Management</title>
+    <meta http-equiv="refresh" content="0; url=/">
+</head>
+<body>
+    <p id="loading-message">Opening the AI Traffic Management dashboard...</p>
+    <p>If the dashboard does not open automatically, <a href="/">open it here</a>.</p>
+    <script>
+        if (window.location.protocol !== "file:") {
+            window.location.replace("/");
+        } else {
+            document.getElementById("loading-message").textContent =
+                "Start the application with start.bat, then open http://127.0.0.1:5000/";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Traffic Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='cameras.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="{{ url_for('static', filename='images/tms.png') }}" alt="AI Traffic Management Logo" class="logo">
+        </div>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('cameras') }}">Cameras</a>
+            <a href="{{ url_for('signals') }}">Signals</a>
+            <a class="active" href="{{ url_for('dashboard') }}">AI Dashboard</a>
+        </div>
+        <div class="login-btn">
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <main class="cameras-page">
+        <section class="page-heading">
+            <h1>AI Traffic Dashboard</h1>
+            <p>Welcome, {{ username }}. Live vehicle detection and traffic statistics.</p>
+        </section>
+        <section class="camera-card live-camera-card">
+            <div class="camera-preview empty-state">
+                <h2>Camera is off</h2>
+                <p>The local camera feed has been disabled.</p>
+            </div>
+        </section>
+        <section class="camera-card" style="padding: 20px; margin-top: 22px;">
+            <h2>Recent vehicle counts</h2>
+            <canvas id="chart" aria-label="Recent vehicle counts chart"></canvas>
+            <p id="stats-status">Loading traffic statistics...</p>
+        </section>
+    </main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+async function load(){
+ try {
+  let res = await fetch('{{ url_for("stats") }}');
+  if (!res.ok) throw new Error('Stats request failed');
+  let data = await res.json();
+  new Chart(document.getElementById('chart'), {
+   type:'line',
+   data:{
+    labels:data.map((_,i)=>i + 1),
+    datasets:[{label:'Vehicles', data:data, borderColor:'#2eff2a', tension:0.25}]
+   },
+   options:{responsive:true, scales:{y:{beginAtZero:true}}}
+  });
+  document.getElementById('stats-status').textContent = 'Updated just now';
+ } catch (error) {
+  document.getElementById('stats-status').textContent = 'Traffic statistics are temporarily unavailable.';
+ }
+}
+load();
+</script>
+</body>
+</html>

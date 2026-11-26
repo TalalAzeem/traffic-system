@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Signals - AI Traffic Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='cameras.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="{{ url_for('static', filename='images/tms.png') }}" alt="AI Traffic Management Logo" class="logo">
+        </div>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('cameras') }}">Cameras</a>
+            <a class="active" href="{{ url_for('signals') }}">Signals</a>
+            <a href="{{ url_for('dashboard') }}">AI Dashboard</a>
+        </div>
+        <div class="login-btn">
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <main class="cameras-page">
+        <section class="page-heading">
+            <h1>Traffic Signals</h1>
+            <p>Admin control center with AI camera-based emergency vehicle priority.</p>
+        </section>
+
+        <section class="signal-control-panel" aria-labelledby="control-heading">
+            <div>
+                <h2 id="control-heading">AI Emergency Priority</h2>
+                <p class="control-description">{{ signal_system.last_event }}</p>
+                <span class="system-mode {{ 'emergency' if signal_system.ambulance_detected else '' }}">
+                    ● {{ signal_system.mode }}
+                </span>
+            </div>
+            <form method="post" action="{{ url_for('control_signals') }}" class="emergency-form">
+                <input type="hidden" name="action" value="ambulance">
+                <label for="priority_signal">Ambulance approach detected by camera</label>
+                <div class="control-row">
+                    <select id="priority_signal" name="priority_signal" required>
+                        <option value="">Select road</option>
+                        {% for signal in signal_statuses %}
+                            {% if signal.timing != 'Offline' %}
+                                <option value="{{ signal.id }}" {{ 'selected' if signal.id == signal_system.priority_signal else '' }}>
+                                    {{ signal.name }}
+                                </option>
+                            {% endif %}
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="emergency-button">Activate AI Priority</button>
+                </div>
+            </form>
+            {% if signal_system.ambulance_detected %}
+                <form method="post" action="{{ url_for('control_signals') }}">
+                    <input type="hidden" name="action" value="resume">
+                    <button type="submit" class="resume-button">Clear Emergency / Resume AI</button>
+                </form>
+            {% endif %}
+        </section>
+
+        <section class="camera-grid" aria-label="Traffic signal statuses">
+            {% for signal in signal_statuses %}
+                <article class="camera-card signal-card">
+                    <div class="signal-indicator {{ signal.state }}">
+                        <span aria-hidden="true">●</span>
+                        {{ signal.state }}
+                    </div>
+                    <div class="camera-details">
+                        <div>
+                            <h2>{{ signal.name }}</h2>
+                            <p>{{ signal.location }}</p>
+                        </div>
+                        <span class="camera-status">{{ signal.timing }}</span>
+                    </div>
+                    <form method="post" action="{{ url_for('control_signals') }}" class="manual-controls">
+                        <input type="hidden" name="action" value="manual">
+                        <input type="hidden" name="signal_id" value="{{ signal.id }}">
+                        <span>Manual control</span>
+                        {% for state in ['green', 'yellow', 'red'] %}
+                            <button type="submit" name="state" value="{{ state }}" {{ 'disabled' if signal.timing == 'Offline' else '' }}>
+                                {{ state|capitalize }}
+                            </button>
+                        {% endfor %}
+                    </form>
+                </article>
+            {% endfor %}
+        </section>
+    </main>
+</body>
+</html>

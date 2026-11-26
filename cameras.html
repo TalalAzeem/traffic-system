@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Cameras - AI Traffic Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='cameras.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="{{ url_for('static', filename='images/tms.png') }}" alt="AI Traffic Management Logo" class="logo">
+        </div>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a class="active" href="{{ url_for('cameras') }}">Cameras</a>
+            <a href="{{ url_for('signals') }}">Signals</a>
+            <a href="{{ url_for('dashboard') }}">AI Dashboard</a>
+        </div>
+        <div class="login-btn">
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <main class="cameras-page">
+        <section class="page-heading">
+            <h1>Traffic Cameras</h1>
+            <p>Search a city or camera location to view available monitoring points.</p>
+        </section>
+
+        <form class="camera-search" method="get" action="{{ url_for('cameras') }}">
+            <label for="location">Camera location</label>
+            <div class="search-controls">
+                <input
+                    id="location"
+                    name="location"
+                    type="search"
+                    value="{{ location }}"
+                    placeholder="Try Islamabad or Rawalpindi"
+                    autocomplete="off">
+                <button type="submit">Search cameras</button>
+            </div>
+        </form>
+
+        <section class="camera-card live-camera-card" aria-label="Camera status">
+            <div class="camera-preview empty-state">
+                <h2>Camera is off</h2>
+                <p>The local camera feed has been disabled.</p>
+            </div>
+            <div class="camera-details">
+                <div>
+                    <h2>Local AI Camera</h2>
+                    <p>Turn the camera on to enable vehicle detection.</p>
+                </div>
+                <span class="camera-status maintenance">● Offline</span>
+            </div>
+        </section>
+
+        {% if cameras %}
+            <section class="camera-grid" aria-label="Available traffic cameras">
+                {% for camera in cameras %}
+                    <article class="camera-card">
+                        <div class="camera-preview">
+                            <iframe
+                                src="https://www.google.com/maps?q={{ camera.coordinates }}&z=15&layer=traffic&output=embed"
+                                title="{{ camera.name }} map"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                        <div class="camera-details">
+                            <div>
+                                <h2>{{ camera.name }}</h2>
+                                <p>{{ camera.location }}</p>
+                            </div>
+                            <span class="camera-status {{ 'maintenance' if camera.status != 'Online' else '' }}">
+                                ● {{ camera.status }}
+                            </span>
+                        </div>
+                    </article>
+                {% endfor %}
+            </section>
+        {% else %}
+            <section class="empty-state">
+                <h2>No cameras found</h2>
+                <p>No registered cameras match “{{ location }}”. Try Islamabad or Rawalpindi.</p>
+            </section>
+        {% endif %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,254 @@
+.cameras-page {
+    width: min(1180px, 92%);
+    margin: 0 auto;
+    padding: 55px 0;
+}
+
+.page-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.page-heading h1 {
+    margin-bottom: 8px;
+    color: #2eff2a;
+}
+
+.page-heading p,
+.camera-details p,
+.empty-state p {
+    color: #d0d0d0;
+}
+
+.camera-search,
+.camera-card,
+.empty-state {
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+}
+
+.camera-search {
+    padding: 22px;
+    margin-bottom: 30px;
+}
+
+.camera-search label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.search-controls {
+    display: flex;
+    gap: 12px;
+}
+
+.search-controls input {
+    flex: 1;
+    padding: 13px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 15px;
+}
+
+.search-controls button {
+    padding: 0 22px;
+    border: 0;
+    border-radius: 8px;
+    background: #2eff2a;
+    color: #081008;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.camera-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 22px;
+}
+
+.camera-card {
+    overflow: hidden;
+}
+
+.camera-preview {
+    height: 220px;
+}
+
+.camera-preview iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.camera-details {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px;
+}
+
+.camera-details h2 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.camera-status {
+    color: #2eff2a;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.camera-status.maintenance {
+    color: #ffd166;
+}
+
+.empty-state {
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.signal-card {
+    padding-top: 20px;
+}
+
+.signal-indicator {
+    padding: 0 18px;
+    color: #2eff2a;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.signal-indicator.maintenance {
+    color: #ffd166;
+}
+
+.signal-indicator.green {
+    color: #2eff2a;
+}
+
+.signal-indicator.yellow {
+    color: #ffd166;
+}
+
+.signal-indicator.red {
+    color: #ff4d4d;
+}
+
+.signal-control-panel {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr auto;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding: 22px;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(46, 255, 42, 0.35);
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+}
+
+.signal-control-panel h2 {
+    color: #ffd700;
+    margin-bottom: 8px;
+}
+
+.control-description {
+    color: #d0d0d0;
+    margin-bottom: 12px;
+}
+
+.system-mode {
+    color: #2eff2a;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.system-mode.emergency {
+    color: #ff4d4d;
+}
+
+.emergency-form label,
+.manual-controls span {
+    display: block;
+    margin-bottom: 8px;
+    color: #eee;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.control-row {
+    display: flex;
+    gap: 10px;
+}
+
+.control-row select,
+.manual-controls button {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 7px;
+    padding: 10px;
+}
+
+.control-row select {
+    flex: 1;
+    background: #202820;
+    color: #fff;
+}
+
+.emergency-button,
+.resume-button {
+    border: 0;
+    border-radius: 7px;
+    padding: 10px 14px;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.emergency-button {
+    background: #b82020;
+}
+
+.resume-button {
+    background: #1a8b18;
+}
+
+.manual-controls {
+    padding: 0 18px 18px;
+}
+
+.manual-controls button {
+    margin-right: 7px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    cursor: pointer;
+}
+
+.manual-controls button:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+}
+
+@media (max-width: 600px) {
+    .search-controls {
+        flex-direction: column;
+    }
+
+    .search-controls button {
+        padding: 13px;
+    }
+
+    .signal-control-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .control-row {
+        flex-direction: column;
+    }
+}
