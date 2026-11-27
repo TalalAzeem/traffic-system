@@ -25,11 +25,11 @@ Open [http://127.0.0.1:5000](http://127.0.0.1:5000). On Windows, `start.bat` can
 
 The app creates `database.db` in the project directory on startup. Set the `FLASK_SECRET_KEY` environment variable to a secure value when running outside local development.
 
-## Deploy to Render
+## GitHub Pages preview
 
-The repository includes a Render Blueprint (`render.yaml`). To deploy, open the [Render Blueprint setup](https://dashboard.render.com/blueprint/new?repo=https://github.com/TalalAzeem/traffic-system), sign in, authorize access to the repository, and create the service. Render will install the dependencies, generate a Flask secret key, and provide the service URL when deployment succeeds.
+The repository deploys a static preview to GitHub Pages from the `main` branch. The expected site URL is `https://talalazeem.github.io/traffic-system/`.
 
-The free service uses an ephemeral filesystem, so local SQLite data may be lost when the service restarts or redeploys.
+GitHub Pages serves static files only. The preview does not run the Flask server, login, database, or backend signal controls.
 
 ## Project files
 
@@ -38,5 +38,4 @@ The free service uses an ephemeral filesystem, so local SQLite data may be lost 
 - `templates/dashboard.html` — traffic statistics dashboard.
 - `traffic_analysis.py` — traffic-density and signal-timing helper functions.
 - `vehicle_detection.py` — YOLO-based vehicle-detection helper.
-- `render.yaml` — Render deployment configuration.
 - `requirements.txt` — Python dependencies.

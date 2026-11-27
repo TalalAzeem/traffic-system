@@ -1,21 +1,205 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Static preview of the AI Traffic Management System for Islamabad and Rawalpindi.">
     <title>AI Traffic Management</title>
-    <meta http-equiv="refresh" content="0; url=/">
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: Inter, "Segoe UI", sans-serif;
+            background: #07131d;
+            color: #eaf3f7;
+            --muted: #9db0bb;
+            --green: #2eff9b;
+            --panel: #10232e;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; line-height: 1.6; }
+        a { color: inherit; }
+        button, input { font: inherit; }
+        header {
+            align-items: center;
+            background: #0a1a24;
+            border-bottom: 1px solid #1d3542;
+            display: flex;
+            gap: 2rem;
+            justify-content: space-between;
+            padding: 1rem max(5vw, 1rem);
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+        .brand { align-items: center; display: flex; gap: .75rem; font-weight: 700; text-decoration: none; }
+        .brand img { height: 42px; object-fit: contain; width: 42px; }
+        nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+        nav a { color: var(--muted); text-decoration: none; }
+        nav a:hover, nav a:focus-visible { color: var(--green); }
+        main { margin: auto; max-width: 1160px; padding: 2rem 1.25rem 4rem; }
+        section { margin: 2.5rem 0; scroll-margin-top: 90px; }
+        .hero {
+            align-items: center;
+            background: radial-gradient(ellipse at 75% 20%, #154336, transparent 48%), var(--panel);
+            border: 1px solid #23414b;
+            border-radius: 22px;
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: 1.4fr 1fr;
+            min-height: 300px;
+            padding: clamp(1.5rem, 5vw, 4rem);
+        }
+        .eyebrow { color: var(--green); font-size: .82rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+        h1 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.12; margin: .5rem 0 1rem; }
+        h2 { font-size: 1.7rem; }
+        .muted, .hero p { color: var(--muted); }
+        .status { border: 1px solid #24654d; border-radius: 999px; color: var(--green); display: inline-block; padding: .35rem .8rem; }
+        .map { border: 0; border-radius: 16px; height: 260px; width: 100%; }
+        .toolbar { align-items: end; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
+        .toolbar input {
+            background: #0b1b25;
+            border: 1px solid #34515f;
+            border-radius: 9px;
+            color: inherit;
+            min-width: min(100%, 300px);
+            padding: .7rem .85rem;
+        }
+        .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+        .card { background: var(--panel); border: 1px solid #23414b; border-radius: 14px; padding: 1.25rem; }
+        .card h3 { margin: 0 0 .4rem; }
+        .signal { align-items: center; display: flex; gap: .65rem; }
+        .dot { background: var(--green); border-radius: 50%; height: 12px; width: 12px; }
+        .dot.yellow { background: #ffd166; }
+        .dot.red { background: #ff657a; }
+        .controls { display: flex; gap: .5rem; margin-top: 1rem; }
+        .controls button {
+            background: #193644;
+            border: 1px solid #34515f;
+            border-radius: 7px;
+            color: inherit;
+            cursor: pointer;
+            padding: .35rem .65rem;
+        }
+        .controls button:hover, .controls button:focus-visible { border-color: var(--green); }
+        .notice { border-left: 3px solid var(--green); color: var(--muted); padding: .2rem 1rem; }
+        footer { border-top: 1px solid #1d3542; color: var(--muted); padding: 1.5rem; text-align: center; }
+        @media (max-width: 720px) {
+            header { align-items: flex-start; flex-direction: column; gap: .75rem; }
+            .hero { grid-template-columns: 1fr; }
+            .map { height: 220px; }
+        }
+    </style>
 </head>
 <body>
-    <p id="loading-message">Opening the AI Traffic Management dashboard...</p>
-    <p>If the dashboard does not open automatically, <a href="/">open it here</a>.</p>
+    <header>
+        <a class="brand" href="#home">
+            <img src="images/tms.png" alt="">
+            <span>AI Traffic Management</span>
+        </a>
+        <nav aria-label="Main navigation">
+            <a href="#home">Overview</a>
+            <a href="#cameras">Cameras</a>
+            <a href="#signals">Signals</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div>
+                <span class="eyebrow">Islamabad &amp; Rawalpindi</span>
+                <h1>Traffic insights for a smarter city.</h1>
+                <p>A public preview of the traffic monitoring dashboard and its camera and signal-status views.</p>
+                <span class="status">● Preview online</span>
+            </div>
+            <iframe class="map"
+                src="https://www.google.com/maps?q=33.6844,73.0479&z=12&layer=traffic&output=embed"
+                title="Traffic map near Islamabad"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </section>
+
+        <section id="cameras">
+            <div class="toolbar">
+                <div>
+                    <span class="eyebrow">Monitoring</span>
+                    <h2>Traffic cameras</h2>
+                </div>
+                <label>
+                    <span class="muted">Filter by city or camera</span><br>
+                    <input id="camera-filter" type="search" placeholder="Islamabad or Rawalpindi" autocomplete="off">
+                </label>
+            </div>
+            <div class="grid" id="camera-list">
+                <article class="card" data-camera="gt road junction islamabad">
+                    <h3>GT Road Junction</h3><p class="muted">Islamabad</p><span class="status">Online</span>
+                </article>
+                <article class="card" data-camera="blue area camera islamabad">
+                    <h3>Blue Area Camera</h3><p class="muted">Islamabad</p><span class="status">Online</span>
+                </article>
+                <article class="card" data-camera="rawalpindi bypass rawalpindi">
+                    <h3>Rawalpindi Bypass</h3><p class="muted">Rawalpindi</p><span class="status">Maintenance</span>
+                </article>
+                <article class="card" data-camera="saddar traffic point rawalpindi">
+                    <h3>Saddar Traffic Point</h3><p class="muted">Rawalpindi</p><span class="status">Online</span>
+                </article>
+            </div>
+        </section>
+
+        <section id="signals">
+            <span class="eyebrow">Intersection overview</span>
+            <h2>Traffic signals</h2>
+            <p class="notice">Demo controls change only this page in your browser; no live traffic signals are connected.</p>
+            <div class="grid">
+                <article class="card signal-card">
+                    <div class="signal"><span class="dot green"></span><strong>Junction A</strong></div>
+                    <p class="muted">Islamabad City Center</p>
+                    <div class="controls" aria-label="Demo signal state">
+                        <button type="button" data-state="green">Green</button>
+                        <button type="button" data-state="yellow">Yellow</button>
+                        <button type="button" data-state="red">Red</button>
+                    </div>
+                </article>
+                <article class="card signal-card">
+                    <div class="signal"><span class="dot yellow"></span><strong>Junction B</strong></div>
+                    <p class="muted">Rawalpindi Bypass</p>
+                    <div class="controls" aria-label="Demo signal state">
+                        <button type="button" data-state="green">Green</button>
+                        <button type="button" data-state="yellow">Yellow</button>
+                        <button type="button" data-state="red">Red</button>
+                    </div>
+                </article>
+                <article class="card signal-card">
+                    <div class="signal"><span class="dot red"></span><strong>Junction C</strong></div>
+                    <p class="muted">Saddar Road</p>
+                    <div class="controls" aria-label="Demo signal state">
+                        <button type="button" data-state="green">Green</button>
+                        <button type="button" data-state="yellow">Yellow</button>
+                        <button type="button" data-state="red">Red</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>Static GitHub Pages preview · <a href="https://github.com/TalalAzeem/traffic-system">View source on GitHub</a></p>
+    </footer>
     <script>
-        if (window.location.protocol !== "file:") {
-            window.location.replace("/");
-        } else {
-            document.getElementById("loading-message").textContent =
-                "Start the application with start.bat, then open http://127.0.0.1:5000/";
-        }
+        const filter = document.getElementById('camera-filter');
+        filter.addEventListener('input', () => {
+            const query = filter.value.trim().toLowerCase();
+            document.querySelectorAll('#camera-list [data-camera]').forEach((card) => {
+                card.hidden = !card.dataset.camera.includes(query);
+            });
+        });
+
+        document.querySelectorAll('.signal-card').forEach((card) => {
+            card.querySelectorAll('button[data-state]').forEach((button) => {
+                button.addEventListener('click', () => {
+                    const indicator = card.querySelector('.dot');
+                    indicator.className = `dot ${button.dataset.state}`;
+                });
+            });
+        });
     </script>
 </body>
 </html>
